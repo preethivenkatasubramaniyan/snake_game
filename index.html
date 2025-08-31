@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5b3a78" />
+  <title>Pals & Perks Snake</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="description" content="A cozy 90s-sitcom coffeehouse snake game. PWA-ready with music, obstacles, and power-ups." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <style>
+    /* Import a friendly display font */
+    @font-face {
+      font-family: 'PalsTitle';
+      src: local('Arial');
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1 class="title">Pals &amp; Perks <span class="dot">•</span> Snake</h1>
+      <button id="muteBtn" class="btn">🔊</button>
+      <button id="installBtn" class="btn hidden">⬇️ Install</button>
+    </header>
+
+    <main>
+      <canvas id="game" width="640" height="640" aria-label="Snake game area"></canvas>
+      <section class="hud">
+        <div>Score: <span id="score">0</span></div>
+        <div>Best: <span id="best">0</span></div>
+        <div>Speed: <span id="speed">1x</span></div>
+        <div>Mode: <span id="mode">Classic</span></div>
+      </section>
+
+      <section class="controls">
+        <button data-dir="up">▲</button>
+        <div class="row">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
+        <button id="pauseBtn" class="btn">⏸ Pause</button>
+        <button id="restartBtn" class="btn">🔄 Restart</button>
+      </section>
+
+      <section class="legend">
+        <h2>Power-ups</h2>
+        <ul>
+          <li>☕ Coffee (speed boost)</li>
+          <li>⭐ Star (ghost mode)</li>
+          <li>🍩 Donut (extra points)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <small>Made with ☕ &amp; 🍪 — Works offline.</small>
+    </footer>
+  </div>
+
+  <audio id="bgm" src="assets/audio/bg_music.wav" loop preload="auto"></audio>
+  <audio id="sfxPower" src="assets/audio/powerup.wav" preload="auto"></audio>
+  <audio id="sfxHit" src="assets/audio/hit.wav" preload="auto"></audio>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</body>
+</html>

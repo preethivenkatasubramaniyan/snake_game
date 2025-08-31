@@ -1,0 +1,25 @@
+:root{
+  --bg:#20122d; --panel:#2b1740; --accent:#e68a3a; --accent2:#f0c24b; --ink:#f6f0ff;
+  --grid:#3a2252; --good:#6ad37f; --bad:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app-shell{max-width:900px;margin:0 auto;padding:16px;display:flex;flex-direction:column;min-height:100%}
+header{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.title{font-family:PalsTitle, system-ui;font-weight:800;letter-spacing:1px}
+.title .dot{color:var(--accent2)}
+.btn{background:var(--panel);border:1px solid #0000;padding:8px 12px;border-radius:14px;color:var(--ink);box-shadow:0 2px 12px #0004;cursor:pointer}
+.btn:hover{border-color:#ffffff40}
+.hidden{display:none}
+main{display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:start}
+canvas{background:linear-gradient(180deg,#2b1740 0%,#231335 100%);border-radius:16px;box-shadow:inset 0 0 0 4px #0003}
+.hud, .legend{background:var(--panel);padding:12px;border-radius:16px;box-shadow:0 2px 20px #0003}
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-weight:600}
+.controls{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px}
+.controls button{background:#3a2252;border:none;border-radius:12px;padding:10px 16px;font-size:18px;color:var(--ink);box-shadow:0 2px 8px #0006}
+.controls .row{display:flex;gap:8px}
+footer{margin-top:auto;opacity:0.8;text-align:center}
+@media (max-width:840px){
+  main{grid-template-columns:1fr}
+  canvas{width:100%;height:auto}
+}
